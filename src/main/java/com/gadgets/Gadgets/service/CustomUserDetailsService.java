@@ -1,0 +1,87 @@
+//package com.gadgets.Gadgets.service;
+//
+//import org.springframework.security.core.userdetails.UserDetails;
+//import org.springframework.security.core.userdetails.UserDetailsPasswordService;
+//import org.springframework.security.core.userdetails.UsernameNotFoundException;
+//import org.springframework.stereotype.Service;
+//
+//import com.gadgets.Gadgets.entity.User;
+//import com.gadgets.Gadgets.repo.UserRepository;
+//
+//@Service
+//public class CustomUserDetailsService implements UserDetailsPasswordService {
+//	 private final UserRepository userRepository;
+//
+//	    public CustomUserDetailsService(UserRepository userRepository) {
+//	        this.userRepository = userRepository;
+//	    }
+//
+////	    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+////	        User user = userRepository.findByEmail(email)
+////	                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+////
+////	        return org.springframework.security.core.userdetails.User
+////	                .withUsername(user.getEmail())
+////	                .password(user.getPassword())
+////	                .roles(user.getRole().name())
+////	                .build();
+////	    }
+//
+//		@Override
+//		public UserDetails updatePassword(UserDetails user, String newPassword) {
+////			// TODO Auto-generated method stub
+////			return null;
+//			
+//			String email = null;
+//			User user1 = userRepository.findByEmail(email)
+//	                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+//
+//	        return org.springframework.security.core.userdetails.User
+//	                .withUsername(user1.getEmail())
+//	                .password(user1.getPassword())
+//	                .roles(user1.getRole().name())
+//	                .build();
+//	    
+//		}
+//	}
+
+//package com.gadgets.service;
+//
+//import com.gadgets.model.User;
+//import com.gadgets.repository.UserRepository;
+//import org.springframework.security.core.userdetails.*;
+//import org.springframework.stereotype.Service;
+
+
+
+
+package com.gadgets.Gadgets.service;
+
+import com.gadgets.Gadgets.entity.User;
+import com.gadgets.Gadgets.repo.UserRepository;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+@Service
+public class CustomUserDetailsService implements UserDetailsService {
+
+    private final UserRepository userRepository;
+
+    public CustomUserDetailsService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+
+        return org.springframework.security.core.userdetails.User
+                .withUsername(user.getEmail())
+                .password(user.getPassword())
+                .roles(user.getRole().name()) // USER or ADMIN
+                .build();
+    }
+}
